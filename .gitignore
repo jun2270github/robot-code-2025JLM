@@ -185,3 +185,19 @@ compile_commands.json
 
 # Eclipse generated file for annotation processors
 .factorypath
+
+.gradle/
+build/
+
+.vscode/
+*.code-workspace
+*.log
+
+wpilib/
+wpilib_preferences.json
+
+*.tmp
+*.swp
+
+vendordeps/*.json
+vendordeps/*.jar
