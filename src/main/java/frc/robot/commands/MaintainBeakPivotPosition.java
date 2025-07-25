@@ -26,6 +26,7 @@ public class MaintainBeakPivotPosition extends Command {
     
         @Override
         public void execute(){
+                        
             double targetPosition = accordionSubsystem.getBeakTargetPosition();
             double currentPosition = accordionSubsystem.getBeakPivotPosition();
     

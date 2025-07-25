@@ -1,13 +1,18 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.revrobotics.AbsoluteEncoder;
+import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
+import edu.wpi.first.math.controller.PIDController;
 //import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.DutyCycleEncoder;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.Constants.Accordion;
@@ -16,6 +21,8 @@ import frc.robot.Constants.Dashboard;
 import frc.robot.commands.*;
 
 public class AccordionSubsystem extends SubsystemBase {
+    private static double baseSetpoint = 0;
+
     private final SparkMax beakMotorController;
     private final SparkMax beakPivotMotorController;
     private final SparkMax stageOnePivotMotorController;
@@ -30,8 +37,13 @@ public class AccordionSubsystem extends SubsystemBase {
     private double firstTargetPosition = getFirstPositionValue(Accordion.Position.LEVEL_1);
     private double secondTargetPosition = getSecondPositionValue(Accordion.Position.LEVEL_1);
     private double beakTargetPosition;
+
+    private final PIDController newFeedback = new PIDController(0.6, 0, 0);
+
+    private final SparkAbsoluteEncoder absoluteEncoder;
     
         public AccordionSubsystem() {
+
             beakMotorController = new SparkMax(
                 Beak.BEAK_SPARK_MAX_CAN_ID,
                 MotorType.kBrushless
@@ -43,6 +55,8 @@ public class AccordionSubsystem extends SubsystemBase {
                 Beak.BEAK_PIVOT_SPARK_MAX_CAN_ID,
                 MotorType.kBrushless
             );
+
+
             beakTargetPosition = getBeakPivotPosition();
             //elevatorRightMotorController = new CANSparkMax(
                 //Accordion.ELEVATOR_RIGHT_SPARK_MAX_ID,
@@ -72,6 +86,10 @@ public class AccordionSubsystem extends SubsystemBase {
             //pivotEncoder = new DutyCycleEncoder(Shooter.PIVOT_ENCODER_IO_PORT);
             //pivotEncoder.setDistancePerRotation(Shooter.PIVOT_DISTANCE_PER_ENCODER_ROTATION);
     
+            absoluteEncoder = stageOnePivotMotorController.getAbsoluteEncoder();
+            //absoluteEncoder = stageTwoPivotMotorController. getAbsoluteEncoder();
+            //absoluteEncoder = beakPivotMotorController. getAbsoluteEncoder();
+
             testingTab.addDouble("Shooter getDistance Value", this::getBeakPivotPositionValue)
                     .withPosition(0, 1)
                     .withSize(2, 2);
@@ -267,8 +285,25 @@ public class AccordionSubsystem extends SubsystemBase {
             return beakTargetPosition;
     }
 
-    
-    
+    public double newEncoder() {
+        return absoluteEncoder.getPosition();
+    }
+
+    public void setNewTarget(double setpoint) {
+        baseSetpoint = setpoint;
+    }
+
+    public void homeSetpoints() {
+        baseSetpoint = newEncoder();
+    }
+
+    public void newControlMotor() {
+        double pidOutput = newFeedback.calculate(newEncoder(), baseSetpoint);
+
+        stageOnePivotMotorController.set(-pidOutput);
+        stageOneSecondPivotMotorController.set(pidOutput);
+    }
+
     public void setFirstTargetPosition(double firstPosition) {
         firstTargetPosition = firstPosition;
     }
@@ -361,5 +396,13 @@ public class AccordionSubsystem extends SubsystemBase {
     //public Command maintainPivotPositionTestCommand() {
         //return new MaintainPivotPositionTestCommand(Accordion.PivotControlType.PIDWithFeedForward, this);
     //}
-    
+    @Override
+    public void periodic() {
+        newControlMotor();
+
+        SmartDashboard.putNumber("New Encoder: ", newEncoder());
+        SmartDashboard.putNumber("Base Setpoint: ", baseSetpoint);
+        SmartDashboard.putNumber("Encoder Value: ", getBeakPivotPositionValue());
+        SmartDashboard.putNumber("Target Value: ", getBeakTargetPositionValue());
+    }
 }

@@ -36,13 +36,13 @@ public class RobotContainer {
     /* Driver Buttons */
     private final JoystickButton zeroGyro = new JoystickButton(driver, PS5Controller.Button.kTriangle.value);
     private final JoystickButton robotCentric = new JoystickButton(driver, PS5Controller.Button.kL1.value);
-
+    private final JoystickButton setNewBaseTarget = new JoystickButton(driver, PS5Controller.Button.kCross.value);
     /*Operator Buttons */
     private final Trigger climbUp = new Trigger(() -> operator.getPOV() == 0);
     private final Trigger climbDown = new Trigger(() -> operator.getPOV() == 180);
     private final JoystickButton intake = new JoystickButton(operator, PS5Controller.Button.kR2.value);
     private final JoystickButton outtake = new JoystickButton(operator, PS5Controller.Button.kL2.value);
-    private final JoystickButton secondLevel = new JoystickButton(operator, PS5Controller.Button.kCross.value);
+    private final JoystickButton secondLevel = new JoystickButton(operator, PS5Controller.Button.kL1.value);
     private final JoystickButton thirdLevel = new JoystickButton(operator, PS5Controller.Button.kCircle.value);
     private final JoystickButton station = new JoystickButton(operator, PS5Controller.Button.kSquare.value);
 
@@ -55,6 +55,9 @@ public class RobotContainer {
 
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer() {
+
+        s_Accordion.homeSetpoints();
+
         s_Swerve.setDefaultCommand(
             new TeleopSwerve(
                 s_Swerve, 
@@ -76,14 +79,15 @@ public class RobotContainer {
      * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
      */
     private void configureButtonBindings() {
+        setNewBaseTarget.onTrue(new InstantCommand(() -> s_Accordion.setNewTarget(0.65)));
         /* Driver Buttons */
         zeroGyro.onTrue(new InstantCommand(() -> s_Swerve.zeroHeading()));
         climbUp.whileTrue(new ClimberUpCommand(s_Climber));
         climbDown.whileTrue(new ClimberDownCommand(s_Climber));
         intake.whileTrue(new IntakeShooterCommand(s_Accordion));
-        intake.onFalse(new InstantCommand(() -> s_Accordion.setIntakeSpeed(0.0)));
+        intake.onFalse(new InstantCommand(() -> s_Accordion.setIntakeSpeed(0)));
         outtake.whileTrue(new OuttakeShooterCommand(s_Accordion));
-        outtake.onFalse(new InstantCommand(() -> s_Accordion.setOuttakeSpeed(0.0)));
+        outtake.onFalse(new InstantCommand(() -> s_Accordion.setOuttakeSpeed(0)));
         secondLevel.onTrue(
             new ParallelCommandGroup(
         new MaintainBeakPivotPosition(Accordion.PivotControlType.Proportional,s_Accordion),

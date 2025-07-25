@@ -14,12 +14,11 @@ public class OuttakeShooterCommand extends Command {
 
     @Override
     public void initialize() {
-        accordionSubsystem.setIntakeSpeed(-1 * Constants.Beak.MAX_FEEDER_WHEELS_INTAKE_SPEED);
+        accordionSubsystem.setIntakeSpeed(Constants.Beak.MAX_FEEDER_WHEELS_INTAKE_SPEED);
     }
 
     @Override
-    public boolean isFinished() {
-        accordionSubsystem.setIntakeSpeed(0); // Stop the outtake when the command ends
+    public boolean isFinished() { // Stop the outtake when the command ends
         return false;
     }
 }

@@ -168,10 +168,10 @@ public final class Constants {
         public static final int BEAK_SPARK_MAX_CAN_ID = 3;
         public static final int BEAK_PIVOT_ENCODER_PORT = 1;
         public static final double beakMotorSpeed = 0.5;
-        public static final double beakPivotSpeed = 0.1;
+        public static final double beakPivotSpeed = 0.8;
         public static final double BEAK_PIVOT_DISTANCE_OFFSET = 0.172;
-        public static final double MAX_FEEDER_WHEELS_INTAKE_SPEED = 0.2;
-        public static final double MAX_SHOOTER_WHEELS_INTAKE_SPEED = 0.2;
+        public static final double MAX_FEEDER_WHEELS_INTAKE_SPEED = 0.8;
+        public static final double MAX_SHOOTER_WHEELS_INTAKE_SPEED = 0.8;
 
     
     
@@ -182,8 +182,8 @@ public final class Constants {
         public static final int STAGE_ONE_SECOND_PIVOT_SPARK_MAX_CAN_ID = 1;
         public static final int STAGE_TWO_PIVOT_SPARK_MAX_CAN_ID = 2;
         //public static final int STAGE_THREE_PIVOT_SPARK_MAX_CAN_ID = 4
-        public static final int ELEVATOR_LEFT_PIVOT_SPARK_MAX_CAN_ID = 5;
-        public static final int ELEVATOR_RIGHT_PIVOT_SPARK_MAX_CAN_ID_ = 6;
+        //public static final int ELEVATOR_LEFT_PIVOT_SPARK_MAX_CAN_ID = 5;
+        //public static final int ELEVATOR_RIGHT_PIVOT_SPARK_MAX_CAN_ID_ = 6;
         public static final double PIVOT_DISTANCE_PER_ENCODER_ROTATION = Math.PI * 2;
         public static final int FIRST_PIVOT_ENCODER_PORT = 3;
         public static final int SECOND_PIVOT_ENCODER_PORT = 4;
@@ -193,7 +193,7 @@ public final class Constants {
         //public static final double leftElevatorMotorSpeed = 0.1
         //public static final double rightElevatorMotorSpeed = 0.1
         public static final double BEAK_PIVOT_ONE_POSITION = 0.2;
-        public static final double BEAK_PIVOT_TWO_POSITION = 0.11;
+        public static final double BEAK_PIVOT_TWO_POSITION = 0.492;
         public static final double BEAK_PIVOT_THREE_POSITION = 0.22;
         //public static final double BEAK_PIVOT_FOUR_POSITION = 1.0
         public static final double BEAK_PIVOT_STATION_POSITION = 0.02;
@@ -213,7 +213,7 @@ public final class Constants {
         public static final double PIVOT_TARGET_POSITION_ACCEPTABLE_ERROR = 0.01;
         public static final double MAX_PIVOT_SPEED = 0.15;
         public static final double MIN_PIVOT_SPEED = -0.15;
-        public static final double PIVOT_SPEED = 0.15;
+        public static final double PIVOT_SPEED = 0.5;
         //public static final double FEEDER_WHEELS_KEEP_NOTE_IN_SPEED = 0.1;
         public static final double MAX_FEEDER_WHEELS_INTAKE_SPEED = 0.2;
         public static final double MAX_SHOOTER_WHEELS_INTAKE_SPEED = 0.2;
@@ -224,7 +224,7 @@ public final class Constants {
         //public static final double FIRST_PIVOT_FOUR_POSITION = 1.0
         public static final double FIRST_PIVOT_STATION_POSITION = 0.54;
         public static final double FIRST_PIVOT_GROUND_POSITION = 0.1;
-        public static final double firstPivotSpeed = 0.1;
+        public static final double firstPivotSpeed = 0.8;
         
         public static final double SECOND_PIVOT_ONE_POSITION = 0.2;
         public static final double SECOND_PIVOT_TWO_POSITION = 0.119;
@@ -232,7 +232,7 @@ public final class Constants {
         //public static final double SECOND_PIVOT_FOUR_POSITION = 1.0
         public static final double SECOND_PIVOT_STATION_POSITION = 0.16;
         public static final double SECOND_PIVOT_GROUND_POSITION = 0.1;
-        public static final double secondPivotSpeed = 0.1;
+        public static final double secondPivotSpeed = 0.8;
         public static final double PIVOT_INTAKE_SLOW_THRESHOLD = 0;
         public static final double PIVOT_INTAKE_STOP_THRESHOLD = 0;
         

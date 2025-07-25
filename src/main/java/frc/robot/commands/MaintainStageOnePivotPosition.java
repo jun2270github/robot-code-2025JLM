@@ -35,6 +35,7 @@ public class MaintainStageOnePivotPosition extends Command {
                     double clampedError = Math.max(Math.min(errorWithPCoefficient, MAX_PIVOT_SPEED), MIN_PIVOT_SPEED);
                     accordionSubsystem.setFirstPivotSpeed(clampedError);
                 }
+                
                 case PID -> {
                     double clampedError = Math.max(
                             Math.min(-1 * pidController.calculate(currentPosition, targetPosition), MAX_PIVOT_VOLTS),
