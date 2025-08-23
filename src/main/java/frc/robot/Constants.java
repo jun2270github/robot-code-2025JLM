@@ -218,7 +218,7 @@ public final class Constants {
         public static final double MAX_FEEDER_WHEELS_INTAKE_SPEED = 0.2;
         public static final double MAX_SHOOTER_WHEELS_INTAKE_SPEED = 0.2;
         
-        public static final double FIRST_PIVOT_ONE_POSITION = 0.2;
+        public static final double FIRST_PIVOT_ONE_POSITION = 0.726;
         public static final double FIRST_PIVOT_TWO_POSITION = 0.538;
         public static final double FIRST_PIVOT_THREE_POSITION = 0.67;
         //public static final double FIRST_PIVOT_FOUR_POSITION = 1.0
